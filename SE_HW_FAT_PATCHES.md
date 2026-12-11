@@ -1,22 +1,27 @@
 # SE_HW_FAT dependency patch
 
 This branch includes upstream NPOI master at
-bae3fec5046512b37fc91c7c2eb4b6600a68fb78 and carries a temporary dependency patch
+3e325204a5be93f04cf13b324ce80774a2567a40 and carries temporary dependency patches
 pending an official update in https://github.com/nissl-lab/npoi.
 
 The SE_HW_FAT repository pins a commit from this fork so local and CI restores use
 identical dependency declarations. Keep NuGet auditing and warnings-as-errors
-enabled. Reassess this patch when upstream ships equivalent dependency updates.
+enabled. Reassess these patches when upstream ships equivalent dependency updates.
 
 Changes relative to upstream master:
 
-- Update System.Security.Cryptography.Xml from 10.0.10 to 10.0.13 to address the
-  reported high-severity NuGet advisories.
-- Centrally pin the transitive System.Security.Cryptography.Pkcs dependency to
-  10.0.13, including the fix for GHSA-2fmv-rv2c-59x7.
-- Update System.Formats.Asn1 from 10.0.10 to 10.0.13 to use the same servicing level.
-- Retain upstream's Microsoft.SourceLink.GitHub and Microsoft.Build.Tasks.Git
-  10.0.401 versions, which already replace the vulnerable 8.0.0 dependency.
+- Update System.Security.Cryptography.Xml from 10.0.13 to 10.0.16. Its transitive
+  Microsoft.Bcl.Cryptography dependency is affected up to 10.0.15 by the
+  high-severity advisory GHSA-jhxf-6qff-p2jg, which fails the restore.
+- Update the centrally pinned System.Security.Cryptography.Pkcs dependency from
+  10.0.13 to 10.0.16 for the same reason.
+- Update System.Formats.Asn1 from 10.0.13 to 10.0.16 to use the same servicing level.
+- Update BouncyCastle.Cryptography from 2.6.2 to 2.7.0.
+- Update ExtendedNumerics.BigDecimal from 2025.1001.2.129 to 3003.2.0.161 and
+  follow its rename of `SignifigantDigits` to `SignificantDigits` in
+  `main/SS/Util/DoublePrecisionHelper.cs`.
+- Update SkiaSharp and SkiaSharp.NativeAssets.Linux.NoDependencies from 3.119.4 to
+  4.153.1 and measure text through `SKFont` in `XSSFClientAnchor` and `XSSFSheet`.
 
 Validation commands (from the fork root, using .NET SDK 10):
 
